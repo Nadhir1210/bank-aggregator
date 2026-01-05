@@ -1,0 +1,33 @@
+# Prometheus configuration file
+# This file configures Prometheus to scrape metrics from the Bank Aggregator API
+
+global:
+  scrape_interval: 15s        # Scrape metrics every 15 seconds
+  evaluation_interval: 15s    # Evaluate rules every 15 seconds
+  external_labels:
+    monitor: 'bank-aggregator'
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Bank Aggregator API metrics
+  - job_name: 'bank-aggregator'
+    static_configs:
+      - targets: ['localhost:5000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+# Alert rules (optional - for future use)
+rule_files:
+  # - "alert_rules.yml"
+
+# Alertmanager configuration (optional)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: []

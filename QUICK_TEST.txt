@@ -1,0 +1,50 @@
+# Quick Test Commands
+
+## 1. Health Check
+curl http://localhost:5000/api/health
+
+## 2. Register User
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Ahmed",
+    "lastName": "Tounsi",
+    "email": "ahmed@test.com",
+    "password": "password123",
+    "confirmPassword": "password123"
+  }'
+
+## 3. Login
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "ahmed@test.com",
+    "password": "password123"
+  }'
+
+## 4. Get Current User (Replace TOKEN with your JWT)
+curl -H "Authorization: Bearer TOKEN" \
+  http://localhost:5000/api/auth/me
+
+## 5. Get Categories
+curl -H "Authorization: Bearer TOKEN" \
+  http://localhost:5000/api/categories/
+
+## 6. Connect Bank
+curl -X POST http://localhost:5000/api/banks/connect \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "bankName": "BNA",
+    "institutionId": "bna_123",
+    "accessToken": "sandbox_token_xyz"
+  }'
+
+## 7. Get Banks
+curl -H "Authorization: Bearer TOKEN" \
+  http://localhost:5000/api/banks/
+
+## Notes:
+# - Replace TOKEN with actual JWT token from login response
+# - All protected routes require JWT token in Authorization header
+# - Use Postman for better testing experience
